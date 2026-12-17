@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F3F6FA"
+    tools:context=".RegisterActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="Create Account"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#172F4D">
+        </TextView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Register to get started with AirVault"
+            android:textSize="14sp"
+            android:textColor="#45566C">
+        </TextView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="Full Name"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#172F4D">
+        </TextView>
+
+        <EditText
+            android:id="@+id/edtfname"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:hint="Enter your full name"
+            android:inputType="textPersonName"
+            android:textSize="15sp"
+            android:textColor="#172F40"
+            android:textColorHint="#596B80"
+            android:background="@drawable/login_input_bg"
+            android:singleLine="true">
+        </EditText>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Email"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#172F4D">
+        </TextView>
+
+        <EditText
+            android:id="@+id/edtemail"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:hint="Enter your email"
+            android:inputType="textEmailAddress"
+            android:textSize="15sp"
+            android:textColor="#172F40"
+            android:textColorHint="#596B80"
+            android:background="@drawable/login_input_bg"
+            android:singleLine="true">
+        </EditText>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Password"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#172F4D">
+        </TextView>
+
+        <EditText
+            android:id="@+id/edtpassword"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:hint="Enter your password"
+            android:inputType="textPassword"
+            android:textSize="15sp"
+            android:textColor="#172F40"
+            android:textColorHint="#596B80"
+            android:background="@drawable/login_input_bg"
+            android:singleLine="true">
+        </EditText>
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Confirm Password"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#172F4D">
+        </TextView>
+
+        <EditText
+            android:id="@+id/edtcpassword"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:hint="Re-enter your password"
+            android:inputType="textPassword"
+            android:textSize="15sp"
+            android:textColor="#172F40"
+            android:textColorHint="#596B80"
+            android:background="@drawable/login_input_bg"
+            android:singleLine="true">
+        </EditText>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="28sp"
+            android:text="Create Account"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/login_button_bg"
+            android:backgroundTint="@null">
+        </androidx.appcompat.widget.AppCompatButton>
+        
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account?"
+                android:textSize="14sp"
+                android:textColor="#45566C">
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Login"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#244A78">
+            </TextView>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
