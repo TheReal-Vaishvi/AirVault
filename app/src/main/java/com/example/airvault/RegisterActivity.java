@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import com.google.firebase.Firebase;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.HashMap;
@@ -120,6 +121,8 @@ public class RegisterActivity extends AppCompatActivity {
         user.put("name", name);
         user.put("email",email);
         user.put("role","user");
+        user.put("accountStatus","active");
+        user.put("registrationDate", FieldValue.serverTimestamp());
 
         db.collection("Users")
                 .document(uid)

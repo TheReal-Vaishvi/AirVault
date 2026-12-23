@@ -24,7 +24,7 @@ import androidx.appcompat.widget.AppCompatButton;
 
 public class UserDashboardActivity extends AppCompatActivity {
     TextView txtWelcome, txtSelectedfile;
-    AppCompatButton btnUpload, btnLogout;
+    AppCompatButton btnUpload, btnLogout, btnProfile;
     FirebaseAuth auth;
     FirebaseFirestore db;
     ActivityResultLauncher<String[]> filePickerLauncher;
@@ -45,10 +45,11 @@ public class UserDashboardActivity extends AppCompatActivity {
         btnUpload = findViewById(R.id.btnUpload);
         btnLogout = findViewById(R.id.btnLogout);
         txtSelectedfile = findViewById(R.id.txtSelectedfile);
+        btnProfile = findViewById(R.id.btnProfile);
 
         loadUserName();
         // File picker
-     filePickerLauncher = registerForActivityResult(
+       filePickerLauncher = registerForActivityResult(
          new ActivityResultContracts.OpenDocument(),
                 uri -> {
                     if (uri != null) {
@@ -73,7 +74,11 @@ public class UserDashboardActivity extends AppCompatActivity {
         btnUpload.setOnClickListener(v -> {
             filePickerLauncher.launch(new String[]{"*/*"});
         });
-
+        //profile page
+        btnProfile.setOnClickListener(view -> {
+            Intent intent = new Intent(UserDashboardActivity.this,CustomerProfileActivity.class);
+            startActivity(intent);
+        });
         // Logout
         btnLogout.setOnClickListener(view -> {
             logoutUser();
@@ -110,20 +115,14 @@ public class UserDashboardActivity extends AppCompatActivity {
 
                             // Get file information
                             String fileId = UUID.randomUUID().toString();
-
                             String fileName = getFileName(selectedFileUri);
-
-                            String fileType = getContentResolver()
-                                    .getType(selectedFileUri);
-
+                            String fileType = getContentResolver().getType(selectedFileUri);
+                            
                             if (fileType == null) {
                                 fileType = "application/octet-stream";
                             }
-
                             long fileSize = getFileSize(selectedFileUri);
-
                             String userId = auth.getCurrentUser().getUid();
-
                             long uploadedAt = System.currentTimeMillis();
 
                             // FileModel object
@@ -141,27 +140,21 @@ public class UserDashboardActivity extends AppCompatActivity {
                             fileFirestoreService.saveFile(
                                     file,
                                     new FileFirestoreService.SaveFileListener() {
-
                                         @Override
                                         public void onSuccess() {
-
                                             runOnUiThread(() -> {
-
                                                 btnUpload.setEnabled(true);
                                                 txtSelectedfile.setText("Uploaded: " + fileName);
 
-                                                Toast.makeText(UserDashboardActivity.this, "File uploaded and saved successfully!",
-                                                        Toast.LENGTH_LONG).show();
+                                                Toast.makeText(UserDashboardActivity.this, "File uploaded and saved successfully!", Toast.LENGTH_LONG).show();
                                             });
                                         }
-
                                         @Override
                                         public void onError(String errorMessage) {
                                             runOnUiThread(() -> {
                                                 btnUpload.setEnabled(true);
                                                 txtSelectedfile.setText("Uploaded to Cloudinary, but saving failed");
-                                                Toast.makeText(UserDashboardActivity.this, "Firestore error: " + errorMessage,
-                                                        Toast.LENGTH_LONG).show();
+                                                Toast.makeText(UserDashboardActivity.this, "Firestore error: " + errorMessage, Toast.LENGTH_LONG).show();
                          });
                       }
                   }
@@ -211,6 +204,7 @@ public class UserDashboardActivity extends AppCompatActivity {
                 null
         );
 
+        //Reads information about the selected file.
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);

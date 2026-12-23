@@ -3,10 +3,13 @@ package com.example.airvault;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.util.Patterns;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +24,7 @@ public class LoginActivity extends AppCompatActivity {
     TextView txtRegister, txtForgotPassword;
     FirebaseAuth auth;
     FirebaseFirestore db;
+    ProgressBar progressLogin;
     SharedPreferences preferences;
     CheckBox chkRememberEmail;
 
@@ -40,6 +44,8 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.edtPassword);
         btnLogin = findViewById(R.id.btnLogin);
         txtRegister = findViewById(R.id.txtRegister);
+        progressLogin = findViewById(R.id.progressLogin);
+
         txtForgotPassword = findViewById(R.id.txtForgotPassword);
         chkRememberEmail = findViewById(R.id.chkRememberEmail);
 
@@ -62,6 +68,19 @@ public class LoginActivity extends AppCompatActivity {
             Intent intent = new Intent(LoginActivity.this, ForgetPasswordActivity.class);
             startActivity(intent);
         });
+    }
+    // Show loading indicator
+    private void showLoading() {
+        progressLogin.setVisibility(View.VISIBLE);
+        btnLogin.setEnabled(false);
+        btnLogin.setText("Please wait...");
+    }
+
+    // Hide loading indicator
+    private void hideLoading() {
+        progressLogin.setVisibility(View.GONE);
+        btnLogin.setEnabled(true);
+        btnLogin.setText("LOGIN");
     }
 
     //sp load email
@@ -115,31 +134,55 @@ public class LoginActivity extends AppCompatActivity {
         loginUser(email, password);
 
     }
-
     //Firebase Authentication
     private void loginUser(String email, String password) {
-
+        showLoading();
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        String uid = auth.getCurrentUser().getUid();
-                        getUserRole(uid);
+                        if (auth.getCurrentUser() != null) {
+                            String uid = auth.getCurrentUser().getUid();
+                            getUserRole(uid);
+                        }
+                        else {
+                            showError("Unable to get user details. Please try again.");
+                        }
                     }
                     else {
-                        Toast.makeText(LoginActivity.this, "Login failed: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        String errorMessage = task.getException() != null ? task.getException()
+                                .getMessage() : "Please check your email and password.";
+                        hideLoading();
+                        auth.signOut();
+                        Toast.makeText(LoginActivity.this, "Login failed: " + errorMessage, Toast.LENGTH_LONG).show();
                     }
                 });
     }
 
-    // user role
+
+    // user role and account status
     private void getUserRole(String uid) {
 
         db.collection("Users")
                 .document(uid)
                 .get()
                 .addOnSuccessListener(document -> {
-
                     if (document.exists()) {
+                        String accountStatus = document.getString("accountStatus");
+
+                        //Log.d("AIRVAULT_DEBUG", "Checking status value: [" + accountStatus + "]");
+
+                        if (accountStatus == null) {
+                            showError("Account status is missing. Please contact the administrator.");
+                            return;
+                        }
+
+                        if (!accountStatus.trim().equalsIgnoreCase("active")) {
+                            showError("Your account is disabled. Please contact the administrator.");
+                            return;
+                        }
+
+                        //Log.d("AIRVAULT_DEBUG", "Account status check passed!");
+
                         String role = document.getString("role");
 
                         if (role == null) {
@@ -152,16 +195,19 @@ public class LoginActivity extends AppCompatActivity {
                         else if (role.equals("user")) {
                             openUserDashboard();
                         }
+                        else if (role.equals("warehouse_staff")){
+                            openWarehouseStaffDashboard();
+                        }
                         else {
                             showError("Invalid user role.");
                         }
                     }
                     else {
-                        showError("User profile not found in Firestore.");
+                        showError("User profile not found.");
                     }
                 })
                 .addOnFailureListener(e -> {
-                    showError("Unable to fetch user details: " + e.getMessage());
+                    showError("Unable to fetch user details. Please check your internet connection.");
                 });
     }
 
@@ -179,8 +225,16 @@ public class LoginActivity extends AppCompatActivity {
         finish();
     }
 
+    // Warehouse Staff dashboard
+    private void openWarehouseStaffDashboard() {
+        Intent intent = new Intent(LoginActivity.this, WarehouseStaffDashboardActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
     //error msg
     private void showError(String message) {
+        hideLoading();
         Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
         auth.signOut();
     }
