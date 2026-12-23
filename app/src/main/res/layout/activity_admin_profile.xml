@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    android:background="#F3F6FA">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin Profile"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#203B5C"
+        android:layout_marginBottom="35dp">
+    </TextView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Full Name"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#203B5C">
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtnameAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Admin Name"
+        android:textSize="17sp"
+        android:textColor="#45566C"
+        android:padding="15dp"
+        android:background="#FFFFFF">
+    </TextView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Email Address"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#203B5C"
+        android:layout_marginTop="20dp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtemailAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="admin@example.com"
+        android:textSize="17sp"
+        android:textColor="#45566C"
+        android:padding="15dp"
+        android:background="#FFFFFF">
+    </TextView>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnbacktohome"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="35dp"
+        android:text="Back to Dashboard"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:background="@drawable/login_button_bg"
+        android:backgroundTint="@null">
+    </androidx.appcompat.widget.AppCompatButton>
+
+</LinearLayout>

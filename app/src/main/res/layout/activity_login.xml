@@ -122,6 +122,15 @@
             android:backgroundTint="@null">
         </androidx.appcompat.widget.AppCompatButton>
 
+        <ProgressBar
+            android:id="@+id/progressLogin"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_marginTop="15dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#244A78"
+            android:visibility="gone" />
+
         <!-- Register Screen -->
         <LinearLayout
             android:layout_width="wrap_content"
